@@ -12,6 +12,7 @@ Desktop.ini
 # AI & Assistant tools
 .claudeignore
 .kilo/
+graphify-out/
 
 # Python cache & artifacts
 __pycache__/
