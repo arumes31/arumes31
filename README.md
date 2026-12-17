@@ -1,12 +1,13 @@
-<p align="center">
-  <img src="./assets/landscape.gif" alt="Aesthetic Pixel Art Landscape" width="100%" />
-</p>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <img src=".github/assets/banner-light.svg" alt="Daniel Reitetschläger — System engineer · developer · infrastructure automation" width="100%">
+  </picture>
+</div>
 
 # Hi there, I'm Daniel (arumes31) 👋
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Outfit&size=24&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=600&lines=System+Engineer+%26+Developer;Docker+%26+Automation+Enthusiast;Building+Secure+Infrastructure;Continuous+Integration+Specialist" alt="Typing SVG" />
-</p>
+<p align="center"><b>Systems engineering, self-hosted tools and infrastructure automation.</b></p>
 
 <p align="center">
   <a href="https://github.com/arumes31">
