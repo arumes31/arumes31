@@ -1,0 +1,87 @@
+[
+  {
+    "label": "security & access",
+    "projects": {
+      "rauth": "One login in front of all your apps",
+      "blocklist": "IP blocklist manager for firewalls",
+      "vulfixx": "CVE tracker matched to your assets",
+      "gcrypt": "Encrypted Google Drive sync client",
+      "openvasconf": "Schedules weekly Greenbone/OpenVAS scans",
+      "mon-captcha": "3D voxel monster CAPTCHA"
+    }
+  },
+  {
+    "label": "network & firewalls",
+    "projects": {
+      "wiredraft": "Rack, cabling and VLAN planning",
+      "whois": "Network diagnostics dashboard",
+      "resolix": "DNS resolver for Tailscale networks",
+      "fortigate-scp-backup": "FortiGate backup and security suite",
+      "ye3ipsec-wan": "IPsec gateway on strongSwan and Alpine",
+      "fgt-webhook-shaper": "FortiGate traffic shaping for Plex",
+      "fortigate-config-generator": "FortiGate configs from templates",
+      "fortiplug": "Firefox policy tools for FortiGate",
+      "docker-openvpn-client": "OpenVPN client with killswitch",
+      "ip-monitor": "Ping monitor with alerts and charts"
+    }
+  },
+  {
+    "label": "operations & patching",
+    "projects": {
+      "ruptime": "Uptime monitoring in Rust",
+      "hookwise": "Turns alerts into ConnectWise tickets",
+      "rdockr": "Web UI for Docker, Swarm and Kubernetes",
+      "rdt": "Build and monitor Windows deployments",
+      "servworx": "Restarts containers that keep failing",
+      "kumawise": "Uptime Kuma alerts to ConnectWise",
+      "rpatch": "Patch manager for Linux servers",
+      "rhyper": "Hyper-V replacement for Windows 11",
+      "cw-winget": "WinGet through ConnectWise Automate",
+      "macos-intune": "Keeps third-party macOS apps patched"
+    }
+  },
+  {
+    "label": "files & backup",
+    "projects": {
+      "uplarr": "Moves local files to SFTP servers",
+      "schnorarr": "Syncs media libraries across servers",
+      "gitduppy": "Scheduled Git mirroring",
+      "rbackup": "Deduplicating encrypted backup server",
+      "image-resizer": "Batch image resizer in the browser",
+      "nextcloud-maintenance": "Nextcloud occ maintenance on a schedule",
+      "nextcloud-smb": "Nextcloud image with SMB storage"
+    }
+  },
+  {
+    "label": "mail, chat & news",
+    "projects": {
+      "noxa": "Voice, video, screen sharing and chat",
+      "ts3news": "TeamSpeak bot for free PC games",
+      "rmail": "Mail server in one Rust process",
+      "mail-delivery-tester": "SMTP/IMAP delivery monitor",
+      "taunewlety": "Personal newsletters for Plex users",
+      "discord-autodelete": "Deletes Discord messages after 7 days"
+    }
+  },
+  {
+    "label": "games & hobby",
+    "projects": {
+      "palworld-starter": "Web controller for Palworld servers",
+      "rcard": "Vault for trading card collectors",
+      "dgsmgt": "Game server panel for Docker",
+      "soulmask-control": "Web control for Soulmask servers",
+      "rtwitchminer": "Twitch channel points miner"
+    }
+  },
+  {
+    "label": "web & business",
+    "projects": {
+      "redrx": "URL shortener in one static binary",
+      "hackwerk": "Scheduling for wood-chipping jobs",
+      "gitindex": "Lists public repos and mirrors READMEs",
+      "heimdall-design": "Theme gallery for Heimdall dashboards",
+      "rdash": "Heimdall dashboard rebuilt in Rust",
+      "seliworks": "Farm time tracking and billing"
+    }
+  }
+]

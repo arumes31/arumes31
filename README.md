@@ -1,157 +1,62 @@
-<p align="center">
-  <img src="./assets/landscape.gif" alt="Aesthetic Pixel Art Landscape" width="100%" />
-</p>
-
-# Hi there, I'm Daniel (arumes31) 👋
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Outfit&size=24&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=600&lines=System+Engineer+%26+Developer;Docker+%26+Automation+Enthusiast;Building+Secure+Infrastructure;Continuous+Integration+Specialist" alt="Typing SVG" />
-</p>
-
-<p align="center">
-  <a href="https://github.com/arumes31">
-    <img src="https://img.shields.io/github/followers/arumes31?label=Followers&style=for-the-badge&color=6366F1&labelColor=1E1E2E" alt="Followers" />
-  </a>
-  <a href="https://github.com/arumes31">
-    <img src="https://img.shields.io/github/stars/arumes31?label=Stars&style=for-the-badge&color=3B82F6&labelColor=1E1E2E" alt="Stars" />
-  </a>
-</p>
-
----
-
-## 🏆 GitHub Trophies
-
-<p align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-profile-repo.vercel.app/?username=arumes31&theme=tokyonight&no-bg=true&margin-w=15&margin-h=15" alt="github profile trophy" />
-  </a>
-</p>
-
----
-
-## 🛠️ Technology Stack & Skills
-
-<div align="center">
-  <table border="0" width="100%">
-    <tr>
-      <td valign="top" width="50%">
-        <strong>💻 Languages & Scripting</strong>
-        <br/><br/>
-        <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
-        <img src="https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell" />
-        <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-        <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-      </td>
-      <td valign="top" width="50%">
-        <strong>🚀 DevOps, Systems & Tools</strong>
-        <br/><br/>
-        <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-        <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-        <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" alt="GitHub Actions" />
-        <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
-      </td>
-    </tr>
-  </table>
-</div>
-
----
-
-## 📊 Contribution Activity
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arumes31/arumes31/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arumes31/arumes31/output/github-contribution-grid-snake.svg" />
-    <img alt="github contribution grid snake" src="https://raw.githubusercontent.com/arumes31/arumes31/output/github-contribution-grid-snake.svg" width="100%" />
-  </picture>
-</p>
-
-<details align="center">
-  <summary><b>🗺️ Expand 3D Isometric Contribution Graph</b></summary>
-  <br/>
-  <p align="center">
-    <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Calendar" width="100%" />
-  </p>
-</details>
-
----
-
-## 📈 Performance & Statistics
-
-<div align="center">
-  <table border="0">
-    <tr>
-      <td align="center" valign="middle">
-        <a href="https://github.com/anuraghazra/github-readme-stats">
-          <img src="https://github-readme-stats.vercel.app/api?username=arumes31&show_icons=true&theme=tokyonight&border_radius=10&hide_border=true&bg_color=0D1117" alt="Daniel's GitHub Stats" />
-        </a>
-      </td>
-      <td align="center" valign="middle">
-        <a href="https://github.com/anuraghazra/github-readme-stats">
-          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arumes31&layout=compact&theme=tokyonight&border_radius=10&hide_border=true&bg_color=0D1117" alt="Top Langs" />
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" colspan="2" valign="middle">
-        <br/>
-        <a href="https://github.com/ashutoshgusrani/github-readme-streak-stats">
-          <img src="https://streak-stats.demolab.com/?user=arumes31&theme=tokyonight&hide_border=true&background=0D1117" alt="GitHub Streak Stats" />
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
-
-<br/>
-
-<p align="center">
-  <a href="https://github.com/Ashutosh00710/github-readme-activity-graph">
-    <img src="https://activity-graph.vercel.app/graph?username=arumes31&theme=tokyonight&bg_color=0D1117&hide_border=true" width="100%" alt="Activity Graph" />
-  </a>
-</p>
-
----
-
-## 🚀 Featured Projects
-
-<div align="center">
-  <table border="0">
-    <tr>
-      <td>
-        <a href="https://github.com/arumes31/rauth">
-          <img src="https://github-readme-stats.vercel.app/api/pin/?username=arumes31&repo=rauth&theme=tokyonight&bg_color=0D1117&hide_border=true" alt="rauth" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/arumes31/redrx">
-          <img src="https://github-readme-stats.vercel.app/api/pin/?username=arumes31&repo=redrx&theme=tokyonight&bg_color=0D1117&hide_border=true" alt="redrx" />
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://github.com/arumes31/vulfixx">
-          <img src="https://github-readme-stats.vercel.app/api/pin/?username=arumes31&repo=vulfixx&theme=tokyonight&bg_color=0D1117&hide_border=true" alt="vulfixx" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/arumes31/schnorarr">
-          <img src="https://github-readme-stats.vercel.app/api/pin/?username=arumes31&repo=schnorarr&theme=tokyonight&bg_color=0D1117&hide_border=true" alt="schnorarr" />
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
-
----
-
-<p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Daily Quote" width="100%" />
-</p>
-
----
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=arumes31&color=6366F1&style=flat-square&label=Profile+Views" alt="Profile Views" />
-</p>
+<!-- Generated daily by scripts/readme.mjs. Edit that file or scripts/projects.json, not this one. -->
+<p><img src="assets/monitor.svg" width="100%" alt="arumes31 as a terminal system monitor on 23 Dec 2026. 20,536 contributions in the last year, current streak 85 days, longest 135 days. 50 projects with 14,271 commits and 164 stars, 2,931 of 5,748 pull requests merged. Main languages: Go 38.9%, JavaScript 25.7%, Rust 21.4%."></p>
+<p>Hi, I'm Daniel, a systems engineer in Austria. I build self-hosted software, and every process above is a repository you can open and read. Pick one from the tree:</p>
+<pre>~ $ pstree <a href="https://github.com/arumes31">arumes31</a>
+arumes31
+├─ <b>security &#38; access</b>
+│  ├─ <a href="https://github.com/arumes31/rauth">rauth</a>                       One login in front of all your apps
+│  ├─ <a href="https://github.com/arumes31/blocklist">blocklist</a>                   IP blocklist manager for firewalls
+│  ├─ <a href="https://github.com/arumes31/vulfixx">vulfixx</a>                     CVE tracker matched to your assets
+│  ├─ <a href="https://github.com/arumes31/gcrypt">gcrypt</a>                      Encrypted Google Drive sync client (archived)
+│  ├─ <a href="https://github.com/arumes31/openvasconf">openvasconf</a>                 Schedules weekly Greenbone/OpenVAS scans
+│  └─ <a href="https://github.com/arumes31/mon-captcha">mon-captcha</a>                 3D voxel monster CAPTCHA
+├─ <b>network &#38; firewalls</b>
+│  ├─ <a href="https://github.com/arumes31/wiredraft">wiredraft</a>                   Rack, cabling and VLAN planning
+│  ├─ <a href="https://github.com/arumes31/whois">whois</a>                       Network diagnostics dashboard
+│  ├─ <a href="https://github.com/arumes31/resolix">resolix</a>                     DNS resolver for Tailscale networks
+│  ├─ <a href="https://github.com/arumes31/fortigate-scp-backup">fortigate-scp-backup</a>        FortiGate backup and security suite
+│  ├─ <a href="https://github.com/arumes31/ye3ipsec-wan">ye3ipsec-wan</a>                IPsec gateway on strongSwan and Alpine
+│  ├─ <a href="https://github.com/arumes31/fgt-webhook-shaper">fgt-webhook-shaper</a>          FortiGate traffic shaping for Plex
+│  ├─ <a href="https://github.com/arumes31/fortigate-config-generator">fortigate-config-generator</a>  FortiGate configs from templates (archived)
+│  ├─ <a href="https://github.com/arumes31/fortiplug">fortiplug</a>                   Firefox policy tools for FortiGate
+│  ├─ <a href="https://github.com/arumes31/docker-openvpn-client">docker-openvpn-client</a>       OpenVPN client with killswitch
+│  └─ <a href="https://github.com/arumes31/ip-monitor">ip-monitor</a>                  Ping monitor with alerts and charts (archived)
+├─ <b>operations &#38; patching</b>
+│  ├─ <a href="https://github.com/arumes31/ruptime">ruptime</a>                     Uptime monitoring in Rust
+│  ├─ <a href="https://github.com/arumes31/hookwise">hookwise</a>                    Turns alerts into ConnectWise tickets
+│  ├─ <a href="https://github.com/arumes31/rdockr">rdockr</a>                      Web UI for Docker, Swarm and Kubernetes
+│  ├─ <a href="https://github.com/arumes31/rdt">rdt</a>                         Build and monitor Windows deployments
+│  ├─ <a href="https://github.com/arumes31/servworx">servworx</a>                    Restarts containers that keep failing
+│  ├─ <a href="https://github.com/arumes31/kumawise">kumawise</a>                    Uptime Kuma alerts to ConnectWise (archived)
+│  ├─ <a href="https://github.com/arumes31/rpatch">rpatch</a>                      Patch manager for Linux servers
+│  ├─ <a href="https://github.com/arumes31/rhyper">rhyper</a>                      Hyper-V replacement for Windows 11
+│  ├─ <a href="https://github.com/arumes31/cw-winget">cw-winget</a>                   WinGet through ConnectWise Automate
+│  └─ <a href="https://github.com/arumes31/macos-intune">macos-intune</a>                Keeps third-party macOS apps patched
+├─ <b>files &#38; backup</b>
+│  ├─ <a href="https://github.com/arumes31/uplarr">uplarr</a>                      Moves local files to SFTP servers
+│  ├─ <a href="https://github.com/arumes31/schnorarr">schnorarr</a>                   Syncs media libraries across servers
+│  ├─ <a href="https://github.com/arumes31/gitduppy">gitduppy</a>                    Scheduled Git mirroring
+│  ├─ <a href="https://github.com/arumes31/rbackup">rbackup</a>                     Deduplicating encrypted backup server
+│  ├─ <a href="https://github.com/arumes31/image-resizer">image-resizer</a>               Batch image resizer in the browser
+│  ├─ <a href="https://github.com/arumes31/nextcloud-maintenance">nextcloud-maintenance</a>       Nextcloud occ maintenance on a schedule
+│  └─ <a href="https://github.com/arumes31/nextcloud-smb">nextcloud-smb</a>               Nextcloud image with SMB storage
+├─ <b>mail, chat &#38; news</b>
+│  ├─ <a href="https://github.com/arumes31/noxa">noxa</a>                        Voice, video, screen sharing and chat
+│  ├─ <a href="https://github.com/arumes31/ts3news">ts3news</a>                     TeamSpeak bot for free PC games (archived)
+│  ├─ <a href="https://github.com/arumes31/rmail">rmail</a>                       Mail server in one Rust process
+│  ├─ <a href="https://github.com/arumes31/mail-delivery-tester">mail-delivery-tester</a>        SMTP/IMAP delivery monitor
+│  ├─ <a href="https://github.com/arumes31/taunewlety">taunewlety</a>                  Personal newsletters for Plex users
+│  └─ <a href="https://github.com/arumes31/discord-autodelete">discord-autodelete</a>          Deletes Discord messages after 7 days
+├─ <b>games &#38; hobby</b>
+│  ├─ <a href="https://github.com/arumes31/palworld-starter">palworld-starter</a>            Web controller for Palworld servers
+│  ├─ <a href="https://github.com/arumes31/rcard">rcard</a>                       Vault for trading card collectors
+│  ├─ <a href="https://github.com/arumes31/dgsmgt">dgsmgt</a>                      Game server panel for Docker
+│  ├─ <a href="https://github.com/arumes31/soulmask-control">soulmask-control</a>            Web control for Soulmask servers (archived)
+│  └─ <a href="https://github.com/arumes31/rtwitchminer">rtwitchminer</a>                Twitch channel points miner
+└─ <b>web &#38; business</b>
+   ├─ <a href="https://github.com/arumes31/redrx">redrx</a>                       URL shortener in one static binary
+   ├─ <a href="https://github.com/arumes31/hackwerk">hackwerk</a>                    Scheduling for wood-chipping jobs
+   ├─ <a href="https://github.com/arumes31/gitindex">gitindex</a>                    Lists public repos and mirrors READMEs
+   ├─ <a href="https://github.com/arumes31/heimdall-design">heimdall-design</a>             Theme gallery for Heimdall dashboards
+   ├─ <a href="https://github.com/arumes31/rdash">rdash</a>                       Heimdall dashboard rebuilt in Rust
+   └─ <a href="https://github.com/arumes31/seliworks">seliworks</a>                   Farm time tracking and billing</pre>

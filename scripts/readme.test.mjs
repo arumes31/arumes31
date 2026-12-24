@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { cut, derive, monitor, readme, streaks } from './readme.mjs';
+
+const days = (counts, start = '2026-01-01') => counts.map((count, i) => ({ date: new Date(Date.parse(start) + i * 864e5).toISOString().slice(0, 10), count }));
+const repo = (name, extra = {}) => ({
+  name, url: `https://github.com/arumes31/${name}`, description: 'Does <things> & more', createdAt: '2026-02-03T00:00:00Z', isArchived: false, stargazerCount: 1,
+  primaryLanguage: { name: 'Go' }, languages: { edges: [{ size: 1000, node: { name: 'Go' } }] }, pullRequests: { totalCount: 2 },
+  defaultBranchRef: { target: { history: { totalCount: 10 } } }, ...extra,
+});
+const data = (repos, counts = Array(370).fill(3)) => derive({ repos, calendar: days(counts), history: days(counts), pullRequests: 5, merged: 4 }, [{ label: 'tools', projects: { known: 'A known tool' } }]);
+
+test('streaks: an empty last day does not end the run, an empty day before it does', () => {
+  assert.deepEqual(streaks(days([1, 1, 1, 0, 1, 1, 0])), { current: 2, longest: 3 });
+  assert.deepEqual(streaks(days([1, 1, 0, 0])), { current: 0, longest: 2 });
+  assert.deepEqual(streaks(days([1, 0, 1]).reverse()), { current: 1, longest: 1 });
+});
+
+test('cut keeps short text and shortens long text at a word', () => {
+  assert.equal(cut('short', 10), 'short');
+  assert.equal(cut('one two three four', 12), 'one two…');
+});
+
+test('a repository missing from projects.json is listed as new; the profile and empty repositories are not listed', () => {
+  const d = data([repo('known'), repo('unlisted'), repo('arumes31'), repo('empty', { defaultBranchRef: null })]);
+  assert.deepEqual(d.projects.map((p) => [p.name, p.group]), [['known', 'tools'], ['unlisted', 'new']]);
+  assert.deepEqual(d.groups, ['tools', 'new']);
+  assert.match(readme(d), /<b>new<\/b>\n {3}└─ <a href="https:\/\/github\.com\/arumes31\/unlisted">/);
+});
+
+test('the unfinished current day counts for the streak only', () => {
+  const d = data([repo('known')], [...Array(369).fill(3), 1]);
+  assert.equal(d.asOf, '2027-01-04');
+  assert.equal(d.total, 369 * 3);
+  assert.equal(d.streak.current, 370);
+});
+
+test('long words and names stay inside their columns', () => {
+  const d = data([repo('n'.repeat(90), { description: `See https://example.com/${'x'.repeat(120)}` })]);
+  const lines = [...monitor(d).matchAll(/<text x="28" y="\d+" font-size="12">([^<]*)</g)].map((m) => m[1].length);
+  assert.ok(lines.length > 2 && Math.max(...lines) <= 51);
+  assert.match(readme(d), /<\/a> {2}See/);
+});
+
+test('output is complete and escaped, also without activity, language or description', () => {
+  const bare = repo('bare', { description: null, primaryLanguage: null, languages: { edges: [] }, isArchived: true });
+  for (const d of [data([repo('known'), bare]), data([bare], Array(370).fill(0))]) {
+    const out = monitor(d) + readme(d);
+    assert.doesNotMatch(out, /NaN|undefined|null|Infinity|<things>/);
+    assert.doesNotMatch(readme(d).trimEnd(), /\n\s*\n/, 'a blank line would end the HTML block');
+  }
+});
