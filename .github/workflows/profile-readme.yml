@@ -43,7 +43,7 @@ jobs:
           name: profile-readme
           path: |
             README.md
-            assets/monitor.svg
+            assets/*.svg
           retention-days: 1
 
   commit:
@@ -64,7 +64,7 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add README.md assets/monitor.svg
+          git add README.md assets
           if ! git diff --cached --quiet; then
             git commit -m "generated"
             git pull --rebase

@@ -1,4 +1,4 @@
-// Builds README.md and assets/monitor.svg from public GitHub data.
+// Builds README.md and its pictures in assets/ from public GitHub data.
 // Runs daily in .github/workflows/profile-readme.yml. Locally: GITHUB_TOKEN=$(gh auth token) node scripts/readme.mjs
 // One-line summaries and groups are in projects.json; a repository missing there is listed under "new".
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -208,15 +208,19 @@ function net(d, y) {
     + text(818, y + 182, `PR ${fmt(d.pullRequests)}`, `font-size="12" ${END}`) + text(818, y + 201, `merged ${fmt(d.merged)}`, `font-size="12" ${END}`);
 }
 
-/** The four most starred projects. Returns the drawing and its height. */
-function details(d, y) {
-  const top = d.projects.slice(0, 4), lines = top.map((p) => wrap(cut(p.desc, 300), 51));
+/** Days since the repository was created; 0 for one created after the last full day. */
+const age = (d, p) => Math.max(0, Math.round((new Date(d.asOf) - new Date(p.created)) / 864e5));
+
+/** The most starred projects as separate pictures, two side by side, so that each can link to its repository. */
+function cards(d) {
+  const top = d.projects.slice(0, 4), lines = top.map((p) => wrap(cut(p.desc, 300), 50));
   const h = 52 + 17 * Math.max(...lines.map((l) => l.length));
-  return [top.map((p, i) => {
-    const x = i % 2 ? 430 : 14, q = y + (i >> 1) * (h + 18), age = Math.round((new Date(d.asOf) - new Date(p.created)) / 864e5);
-    return box(x, q, 402, h, '#a26a62', '', cut(p.name, 30), `${fmt(p.stars)} stars`) + lines[i].map((l, k) => text(x + 14, q + 25 + k * 17, l, 'font-size="12"')).join('')
-      + text(x + 14, q + h - 11, `${cut(p.lang, 11)}  ${fmt(p.commits)} commits  ${fmt(p.merged)} PRs  elapsed ${age}d`, 'font-size="12" fill="#d9cf62"');
-  }).join(''), Math.ceil(top.length / 2) * (h + 18)];
+  return top.map((p, i) => {
+    const left = i % 2 ? 4 : 0, x = left + 14; // 8 px of space between the two
+    return picture(W / 2, h + 28, p.name, `<rect x="${left}" width="419" height="${h + 28}" rx="10" fill="${BG}"/>` + box(x, 14, 391, h, '#a26a62', '', cut(p.name, 30), `${fmt(p.stars)} stars`)
+      + lines[i].map((l, k) => text(x + 14, 39 + k * 17, l, 'font-size="12"')).join('')
+      + text(x + 14, h + 3, `${cut(p.lang, 11)}  ${fmt(p.commits)} commits  ${fmt(p.merged)} PRs  elapsed ${age(d, p)}d`, 'font-size="12" fill="#d9cf62"'));
+  });
 }
 
 function processes(d, y) {
@@ -224,22 +228,22 @@ function processes(d, y) {
   const slots = (order) => new Map([...list].sort(order).map((p, i) => [p, i]));
   const byPRs = slots((a, b) => b.merged - a.merged), byName = slots((a, b) => a.name.localeCompare(b.name));
   let o = box(14, y, 818, h, '#a26a62', '4', 'projects', 'sorted by commits').replace(/<text[^>]*>sorted by commits<\/text>/, (note) => `<g class="note">${note}${note.replace('commits', 'PRs')}${note.replace('commits', 'name')}</g>`);
-  for (const [x, s, attrs = ''] of [[52, 'Pid', END], [62, 'Program'], [254, 'Command'], [556, 'Language'], [678, 'PRs', END], [738, 'Commits', END], [820, '%', END]]) o += text(x, y + 24, s, `font-size="12" ${BOLD} ${attrs}`);
+  for (const [x, s, attrs = ''] of [[44, 'Pid', END], [52, 'Program'], [246, 'Command'], [542, 'Language'], [662, 'PRs', END], [720, 'Commits', END], [778, '%', END], [820, 'Age', END]]) o += text(x, y + 24, s, `font-size="12" ${BOLD} ${attrs}`);
   o += `<rect class="bar" x="20" y="${y + 30.5}" width="806" height="17" fill="#34507d"/>`;
   list.forEach((p, i) => {
     const q = y + 43 + i * 17, share = p.commits / list[0].commits;
     const a = `font-size="12" fill="${mix(['#e6e9dc', '#a9ae9f'], i / list.length)}"`;
     o += `<g class="row" style="--prs:${(byPRs.get(p) - i) * 17}px;--name:${(byName.get(p) - i) * 17}px">`;
-    o += text(52, q, i + 1, `${a} ${END}`) + text(62, q, cut(p.name, 26), `${a} ${BOLD}`) + text(254, q, p.short, a) + text(556, q, cut(p.lang, 11) + (p.archived ? ' (z)' : ''), a)
-      + text(678, q, fmt(p.merged), `${a} ${END}`) + text(738, q, fmt(p.commits), `${a} ${END}`) + text(820, q, ((100 * p.commits) / d.commits).toFixed(1), `${a} ${END}`)
-      + `<path class="dots" d="${Array.from({ length: Math.max(1, Math.round(8 * share)) }, (_, k) => `M${750 + k * 4} ${q - 2}h0M${750 + k * 4} ${q - 6}h0`).join('')}" stroke="${mix(HEAT, share)}" stroke-width="2.4"/></g>`;
+    o += text(44, q, i + 1, `${a} ${END}`) + text(52, q, cut(p.name, 26), `${a} ${BOLD}`) + text(246, q, p.short, a) + text(542, q, cut(p.lang, 11) + (p.archived ? ' z' : ''), a)
+      + text(662, q, fmt(p.merged), `${a} ${END}`) + text(720, q, fmt(p.commits), `${a} ${END}`) + text(778, q, ((100 * p.commits) / d.commits).toFixed(1), `${a} ${END}`) + text(820, q, `${age(d, p)}d`, `${a} ${END}`)
+      + `<path class="dots" d="${Array.from({ length: Math.max(1, Math.round(5 * share)) }, (_, k) => `M${728 + k * 4} ${q - 2}h0M${728 + k * 4} ${q - 6}h0`).join('')}" stroke="${mix(HEAT, share)}" stroke-width="2.4"/></g>`;
   });
-  return [o + text(28, y + h - 9, `${list.length} processes, ${list.length - archived} running, ${archived} archived (z). % is the share of all ${fmt(d.commits)} commits. ${fmt(d.stars)} stars.`, `font-size="11.5" fill="${DIM}"`), h];
+  return [o + text(28, y + h - 9, `${list.length} processes, ${list.length - archived} running, ${archived} archived (z). % is the share of all ${fmt(d.commits)} commits, age is in days. ${fmt(d.stars)} stars.`, `font-size="11.5" fill="${DIM}"`), h];
 }
 
 /**
  * Everything that moves. Without it, as for visitors who asked for less motion, the picture is complete and sorted by commits.
- * The logo and the meters move in shared ticks (0.25 s and 0.1 s): every tick redraws the whole picture, and smooth motion takes more than twice the processor time.
+ * The logo and the meters move in shared ticks (0.25 s and 0.1 s): every tick redraws the picture, and smooth motion takes more than twice the processor time.
  */
 const motion = (rows) => `.bar,.note text+text{opacity:0}@media(prefers-reduced-motion:no-preference){
 .logo text{animation:heat 8s steps(8) calc(var(--i)*-.5s) infinite}@keyframes heat{0%,to{fill:${HEAT[0]}}25%,75%{fill:${HEAT[1]}}50%{fill:${HEAT[2]}}}
@@ -249,10 +253,17 @@ const motion = (rows) => `.bar,.note text+text{opacity:0}@media(prefers-reduced-
 .note text{animation:commits 30s steps(1) infinite}.note text:nth-child(2){animation-name:prs}.note text:nth-child(3){animation-name:name}
 @keyframes commits{0%,98%{opacity:1}32%{opacity:0}}@keyframes prs{0%,65%{opacity:0}32%{opacity:1}}@keyframes name{0%,98%{opacity:0}65%{opacity:1}}}`;
 
-export function monitor(d) {
-  const [top, topHeight] = details(d, 754), [list, listHeight] = processes(d, 756 + topHeight), H = 770 + topHeight + listHeight;
-  const css = `${face('JetBrains Mono', 'jetbrains-mono.woff2', '400 700')}${face('Doto', 'doto.woff2', '400 800')}text{font-family:'JetBrains Mono',monospace;white-space:pre}.logo text{font:800 164px 'Doto',monospace}.dots{stroke-linecap:round;fill:none}${motion(d.projects.length)}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="System monitor for ${LOGIN}"><style>${css}</style><rect width="${W}" height="${H}" rx="10" fill="${BG}"/><g fill="${FG}">${header(d)}${cpu(d, 194)}${mem(d, 520)}${net(d, 520)}${top}${list}</g></svg>\n`;
+/** A self-contained SVG with 8 px of space below, which separates it from the next one in the README. */
+const picture = (w, h, label, content, css = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + 8}" width="${w}" height="${h + 8}" role="img" aria-label="${esc(label)}"><style>${face('JetBrains Mono', 'jetbrains-mono.woff2', '400 700')}text{font-family:'JetBrains Mono',monospace;white-space:pre}.dots{stroke-linecap:round;fill:none}${css}</style><g fill="${FG}">${content}</g></svg>\n`;
+
+/** File name to SVG for every picture in the README. */
+export function pictures(d) {
+  const [list, height] = processes(d, 14), back = (h) => `<rect width="${W}" height="${h}" rx="10" fill="${BG}"/>`;
+  return {
+    'monitor.svg': picture(W, 748, `System monitor for ${LOGIN}`, back(748) + header(d) + cpu(d, 194) + mem(d, 520) + net(d, 520), `${face('Doto', 'doto.woff2', '400 800')}.logo text{font:800 164px 'Doto',monospace}${motion(d.projects.length)}`),
+    ...Object.fromEntries(cards(d).map((svg, i) => [`card-${i + 1}.svg`, svg])),
+    'projects.svg': picture(W, height + 28, 'All projects', back(height + 28) + list, motion(d.projects.length)),
+  };
 }
 
 export function readme(d) {
@@ -262,10 +273,13 @@ export function readme(d) {
     return `${last ? '└' : '├'}─ <b>${esc(g)}</b>\n` + list.map((p, j) => `${last ? ' ' : '│'}  ${j === list.length - 1 ? '└' : '├'}─ <a href="${esc(p.url)}">${esc(p.name)}</a>${' '.repeat(Math.max(2, pad - p.name.length))}${esc(p.short)}${p.archived ? ' (archived)' : ''}`).join('\n');
   }).join('\n');
   const alt = `${LOGIN} as a terminal system monitor on ${day(d.asOf)} ${d.asOf.slice(0, 4)}. ${fmt(d.total)} contributions in the last year, current streak ${count(d.streak.current)}, longest ${count(d.streak.longest)}. ${d.projects.length} projects with ${fmt(d.commits)} commits and ${fmt(d.stars)} stars, ${fmt(d.merged)} of ${fmt(d.pullRequests)} pull requests merged. Main languages: ${d.languages.slice(0, 3).map((l) => `${l.name} ${((100 * l.size) / all).toFixed(1)}%`).join(', ')}.`;
+  // align="top" keeps the pictures free of the gap that a line of text would leave below them.
+  const img = (file, width, alt) => `<img src="assets/${file}" width="${width}" align="top" alt="${esc(alt)}">`;
+  const top = d.projects.slice(0, 4).map((p, i) => `<a href="${esc(p.url)}">${img(`card-${i + 1}.svg`, '50%', `${p.name}: ${p.desc} ${fmt(p.stars)} stars, ${p.lang}, ${fmt(p.commits)} commits.`)}</a>`).join('');
   // No blank lines: one would end the HTML block and turn the rest into Markdown.
   return `<!-- Generated daily by scripts/readme.mjs. Edit that file or scripts/projects.json, not this one. -->
-<p><img src="assets/monitor.svg" width="100%" alt="${esc(alt)}"></p>
-<p>Hi, I'm Daniel, a systems engineer in Austria. I build self-hosted software, and every process above is a repository you can open and read. Pick one from the tree:</p>
+<p>${img('monitor.svg', '100%', alt)}${top}<a href="https://github.com/${LOGIN}?tab=repositories">${img('projects.svg', '100%', `All ${d.projects.length} projects sorted by commits, with language, pull requests and age. The tree below links to each of them.`)}</a></p>
+<p>Hi, I'm Daniel, a systems engineer in Austria. I build self-hosted software, and every process above is a repository you can open and read. Click a card, or pick any project from the tree:</p>
 <pre>~ $ pstree <a href="https://github.com/${LOGIN}">${LOGIN}</a>
 ${LOGIN}
 ${tree}</pre>
@@ -276,7 +290,7 @@ if (process.argv[1] === import.meta.filename) {
   const [repos, activity] = await Promise.all([fetchRepos(), fetchActivity()]);
   const d = derive({ repos, ...activity }, JSON.parse(readFileSync(at('projects.json'), 'utf8')));
   if (!d.projects.length || !d.total) throw new Error('GitHub API returned no projects or no contributions');
-  writeFileSync(at('../assets/monitor.svg'), monitor(d));
+  for (const [file, svg] of Object.entries(pictures(d))) writeFileSync(at(`../assets/${file}`), svg);
   writeFileSync(at('../README.md'), readme(d));
   console.log(`${d.asOf}: ${fmt(d.total)} contributions, ${d.projects.length} projects, streak ${d.streak.current}`);
   const fresh = d.projects.filter((p) => p.group === 'new').map((p) => p.name);
