@@ -224,14 +224,15 @@ function cards(d) {
 }
 
 function processes(d, y) {
-  const list = [...d.projects].sort((a, b) => b.commits - a.commits), h = 72 + list.length * 17, archived = list.filter((p) => p.archived).length;
-  const slots = (order) => new Map([...list].sort(order).map((p, i) => [p, i]));
+  const sorted = (order) => [...d.projects].sort((a, b) => a.archived - b.archived || order(a, b)); // archived projects stay at the bottom
+  const list = sorted((a, b) => b.commits - a.commits), most = Math.max(1, ...list.map((p) => p.commits)), h = 72 + list.length * 17, archived = list.filter((p) => p.archived).length;
+  const slots = (order) => new Map(sorted(order).map((p, i) => [p, i]));
   const byPRs = slots((a, b) => b.merged - a.merged), byName = slots((a, b) => a.name.localeCompare(b.name));
   let o = box(14, y, 818, h, '#a26a62', '4', 'projects', 'sorted by commits').replace(/<text[^>]*>sorted by commits<\/text>/, (note) => `<g class="note">${note}${note.replace('commits', 'PRs')}${note.replace('commits', 'name')}</g>`);
   for (const [x, s, attrs = ''] of [[44, 'Pid', END], [52, 'Program'], [246, 'Command'], [542, 'Language'], [662, 'PRs', END], [720, 'Commits', END], [778, '%', END], [820, 'Age', END]]) o += text(x, y + 24, s, `font-size="12" ${BOLD} ${attrs}`);
   o += `<rect class="bar" x="20" y="${y + 30.5}" width="806" height="17" fill="#34507d"/>`;
   list.forEach((p, i) => {
-    const q = y + 43 + i * 17, share = p.commits / list[0].commits;
+    const q = y + 43 + i * 17, share = p.commits / most;
     const a = `font-size="12" fill="${mix(['#e6e9dc', '#a9ae9f'], i / list.length)}"`;
     o += `<g class="row" style="--prs:${(byPRs.get(p) - i) * 17}px;--name:${(byName.get(p) - i) * 17}px">`;
     o += text(44, q, i + 1, `${a} ${END}`) + text(52, q, cut(p.name, 26), `${a} ${BOLD}`) + text(246, q, p.short, a) + text(542, q, cut(p.lang, 11) + (p.archived ? ' z' : ''), a)
@@ -249,9 +250,9 @@ const motion = (rows) => `.bar,.note text+text{opacity:0}@media(prefers-reduced-
 .logo text{animation:heat 8s steps(8) calc(var(--i)*-.5s) infinite}@keyframes heat{0%,to{fill:${HEAT[0]}}25%,75%{fill:${HEAT[1]}}50%{fill:${HEAT[2]}}}
 .lit{animation:run 3s steps(1) calc(var(--i)*.1s) infinite}@keyframes run{0%{opacity:.25}3.4%{opacity:.6}6.7%,to{opacity:1}}
 .bar{opacity:1;animation:walk 30s steps(${rows}) infinite}@keyframes walk{to{transform:translateY(${rows * 17}px)}}
-.row{animation:sort 30s cubic-bezier(.65,0,.35,1) infinite}@keyframes sort{0%,30%,to{transform:none}34%,63%{transform:translateY(var(--prs))}67%,96%{transform:translateY(var(--name))}}
-.note text{animation:commits 30s steps(1) infinite}.note text:nth-child(2){animation-name:prs}.note text:nth-child(3){animation-name:name}
-@keyframes commits{0%,98%{opacity:1}32%{opacity:0}}@keyframes prs{0%,65%{opacity:0}32%{opacity:1}}@keyframes name{0%,98%{opacity:0}65%{opacity:1}}}`;
+.row{animation:sort 60s cubic-bezier(.65,0,.35,1) infinite}@keyframes sort{0%,31.5%,to{transform:none}33.5%,64.5%{transform:translateY(var(--prs))}66.5%,98%{transform:translateY(var(--name))}}
+.note text{animation:commits 60s steps(1) infinite}.note text:nth-child(2){animation-name:prs}.note text:nth-child(3){animation-name:name}
+@keyframes commits{0%,99%{opacity:1}32.5%{opacity:0}}@keyframes prs{0%,65.5%{opacity:0}32.5%{opacity:1}}@keyframes name{0%,99%{opacity:0}65.5%{opacity:1}}}`;
 
 /** A self-contained SVG with 8 px of space below, which separates it from the next one in the README. */
 const picture = (w, h, label, content, css = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + 8}" width="${w}" height="${h + 8}" role="img" aria-label="${esc(label)}"><style>${face('JetBrains Mono', 'jetbrains-mono.woff2', '400 700')}text{font-family:'JetBrains Mono',monospace;white-space:pre}.dots{stroke-linecap:round;fill:none}${css}</style><g fill="${FG}">${content}</g></svg>\n`;
@@ -278,7 +279,7 @@ export function readme(d) {
   const top = d.projects.slice(0, 4).map((p, i) => `<a href="${esc(p.url)}">${img(`card-${i + 1}.svg`, '50%', `${p.name}: ${p.desc} ${fmt(p.stars)} stars, ${p.lang}, ${fmt(p.commits)} commits.`)}</a>`).join('');
   // No blank lines: one would end the HTML block and turn the rest into Markdown.
   return `<!-- Generated daily by scripts/readme.mjs. Edit that file or scripts/projects.json, not this one. -->
-<p>${img('monitor.svg', '100%', alt)}${top}<a href="https://github.com/${LOGIN}?tab=repositories">${img('projects.svg', '100%', `All ${d.projects.length} projects sorted by commits, with language, pull requests and age. The tree below links to each of them.`)}</a></p>
+<p>${img('monitor.svg', '100%', alt)}${top}<a href="https://github.com/${LOGIN}?tab=repositories">${img('projects.svg', '100%', `All ${d.projects.length} projects sorted by commits, archived ones last, with language, pull requests and age. The tree below links to each of them.`)}</a></p>
 <p>Hi, I'm Daniel, a systems engineer in Austria. I build self-hosted software, and every process above is a repository you can open and read. Click a card, or pick any project from the tree:</p>
 <pre>~ $ pstree <a href="https://github.com/${LOGIN}">${LOGIN}</a>
 ${LOGIN}
