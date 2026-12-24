@@ -129,7 +129,7 @@ const dots = (vals, x0, y0, px, py, rows, ramp, dir = -1) => Array.from({ length
   const path = vals.map((v, i) => (Math.round(v * rows) > r ? `M${(x0 + i * px).toFixed(1)} ${(y0 + dir * r * py).toFixed(1)}h0` : '')).join('');
   return path && `<path d="${path}" stroke="${mix(ramp, r / rows)}"/>`;
 }).join('');
-const meter = (x, y, n, p, ramp) => Array.from({ length: n }, (_, i) => `<rect x="${x + i * 8}" y="${y - 8}" width="6" height="8" fill="${i < Math.max(1, Math.round(p * n)) ? mix(ramp, i / n) : '#33372f'}"/>`).join('');
+const meter = (x, y, n, p, ramp) => Array.from({ length: n }, (_, i) => `<rect x="${x + i * 8}" y="${y - 8}" width="6" height="8" ${i < Math.max(1, Math.round(p * n)) ? `class="lit" style="--i:${i}" fill="${mix(ramp, i / n)}"` : 'fill="#33372f"'}/>`).join('');
 /** Panel with its key, title and an optional note set into the top border. */
 const box = (x, y, w, h, colour, key, title, note = '') => {
   const tw = title.length * 7.8 + 14, nw = note.length * 7.2;
@@ -145,7 +145,7 @@ const wrap = (s, n) => s.replace(new RegExp(`\\S{${n}}(?=\\S)`, 'g'), '$& ').spl
 }, ['']);
 
 function header(d) {
-  return `<g class="logo">${[...LOGIN].map((c, i) => text(26 + i * 98.4, 132, c, `fill="${mix(HEAT, i / (LOGIN.length - 1))}"`)).join('')}</g>`
+  return `<g class="logo">${[...LOGIN].map((c, i) => text(26 + i * 98.4, 132, c, `style="--i:${i}" fill="${mix(HEAT, i / (LOGIN.length - 1))}"`)).join('')}</g>`
     + text(30, 168, 'Daniel, systems engineer in Austria. Self-hosted software, one process each.', 'font-size="14"')
     + text(816, 168, `${day(d.asOf)} ${d.asOf.slice(0, 4)}`, `font-size="14" ${END} fill="${DIM}"`);
 }
@@ -159,7 +159,7 @@ function cpu(d, y) {
     mean7.push(root(sum(week, (c) => c.count) / week.length));
   }
   const px = 540 / perDay.length;
-  let o = box(14, y, 818, 306, '#64876a', '1', 'cpu', 'one column = 2 days');
+  let o = box(14, y, 818, 306, '#64876a', '1', 'contributions', 'one column = 2 days');
   for (const v of [1, 5, 10, 25, 50, 100, 225, 400, 900, 1600, 2500, 4900].filter((v) => v <= best).slice(-4)) {
     const r = (mid - root(v) * 172).toFixed(1);
     o += `<path d="M${x0} ${r}h542" stroke="#2a2e27"/>` + text(40, +r + 4, v, `font-size="10" ${END} fill="${DIM}"`);
@@ -187,7 +187,7 @@ function cpu(d, y) {
 
 function mem(d, y) {
   const all = sum(d.languages, (l) => l.size), mb = (n) => `${(n / 1e6).toFixed(1)} MB`;
-  return box(14, y, 402, 214, '#8a8a5a', '2', 'mem', `${d.languages.length} languages`)
+  return box(14, y, 402, 214, '#8a8a5a', '2', 'languages', `${d.languages.length} in total`)
     + text(28, y + 26, 'Total:', 'font-size="12"') + text(402, y + 26, `${mb(all)} of code`, `font-size="12" ${END} ${BOLD}`)
     + d.languages.slice(0, 8).map((l, i) => {
       const q = y + 50 + i * 20.5;
@@ -200,7 +200,7 @@ function net(d, y) {
   const started = d.months.map((m) => d.projects.filter((p) => p.created.startsWith(m.month)).length);
   const most = Math.max(1, ...d.months.map((m) => m.total)), mostStarted = Math.max(1, ...started), x = 446, mid = y + 112;
   const columns = (f) => d.months.flatMap((m, i) => Array.from({ length: 8 }, (_, k) => (k < 7 ? f(m, i) : 0)));
-  return box(430, y, 402, 214, '#6877ad', '3', 'net', 'by month')
+  return box(430, y, 402, 214, '#6877ad', '3', 'months', 'last 12')
     + `<g class="dots" stroke-width="2.6">${dots(columns((m) => m.total / most), x, mid, 3.9, 3.3, 25, BLUE)}${dots(columns((m, i) => started[i] / mostStarted), x, mid + 20, 3.9, 3.1, 11, ROSE, 1)}</g>`
     + d.months.map((m, i) => text((x + 12 + i * 31.2).toFixed(1), mid + 13.5, date(m.month, { month: 'short' }), `font-size="10.5" text-anchor="middle" fill="${DIM}"`)).join('')
     + text(444, y + 182, 'up', `font-size="12" ${BOLD} fill="#7fd0f0"`) + text(466, y + 182, `contributions, peak ${fmt(most)}`, 'font-size="12"')
@@ -221,22 +221,37 @@ function details(d, y) {
 
 function processes(d, y) {
   const list = [...d.projects].sort((a, b) => b.commits - a.commits), h = 72 + list.length * 17, archived = list.filter((p) => p.archived).length;
-  let o = box(14, y, 818, h, '#a26a62', '4', 'proc', 'sorted by commits');
-  for (const [x, s, attrs = ''] of [[52, 'Pid', END], [62, 'Program'], [254, 'Command'], [556, 'Language'], [678, 'PRs', END], [738, 'Commits', END], [820, 'Cpu%', END]]) o += text(x, y + 24, s, `font-size="12" ${BOLD} ${attrs}`);
+  const slots = (order) => new Map([...list].sort(order).map((p, i) => [p, i]));
+  const byPRs = slots((a, b) => b.merged - a.merged), byName = slots((a, b) => a.name.localeCompare(b.name));
+  let o = box(14, y, 818, h, '#a26a62', '4', 'projects', 'sorted by commits').replace(/<text[^>]*>sorted by commits<\/text>/, (note) => `<g class="note">${note}${note.replace('commits', 'PRs')}${note.replace('commits', 'name')}</g>`);
+  for (const [x, s, attrs = ''] of [[52, 'Pid', END], [62, 'Program'], [254, 'Command'], [556, 'Language'], [678, 'PRs', END], [738, 'Commits', END], [820, '%', END]]) o += text(x, y + 24, s, `font-size="12" ${BOLD} ${attrs}`);
+  o += `<rect class="bar" x="20" y="${y + 30.5}" width="806" height="17" fill="#34507d"/>`;
   list.forEach((p, i) => {
-    const q = y + 43 + i * 17, selected = p === d.projects[0], share = p.commits / list[0].commits;
-    const a = `font-size="12" fill="${selected ? '#ffffff' : mix(['#e6e9dc', '#a9ae9f'], i / list.length)}"`;
-    if (selected) o += `<rect x="20" y="${q - 12.5}" width="806" height="17" fill="#7a322e"/>`;
+    const q = y + 43 + i * 17, share = p.commits / list[0].commits;
+    const a = `font-size="12" fill="${mix(['#e6e9dc', '#a9ae9f'], i / list.length)}"`;
+    o += `<g class="row" style="--prs:${(byPRs.get(p) - i) * 17}px;--name:${(byName.get(p) - i) * 17}px">`;
     o += text(52, q, i + 1, `${a} ${END}`) + text(62, q, cut(p.name, 26), `${a} ${BOLD}`) + text(254, q, p.short, a) + text(556, q, cut(p.lang, 11) + (p.archived ? ' (z)' : ''), a)
       + text(678, q, fmt(p.merged), `${a} ${END}`) + text(738, q, fmt(p.commits), `${a} ${END}`) + text(820, q, ((100 * p.commits) / d.commits).toFixed(1), `${a} ${END}`)
-      + `<path class="dots" d="${Array.from({ length: Math.max(1, Math.round(8 * share)) }, (_, k) => `M${750 + k * 4} ${q - 2}h0M${750 + k * 4} ${q - 6}h0`).join('')}" stroke="${mix(HEAT, share)}" stroke-width="2.4"/>`;
+      + `<path class="dots" d="${Array.from({ length: Math.max(1, Math.round(8 * share)) }, (_, k) => `M${750 + k * 4} ${q - 2}h0M${750 + k * 4} ${q - 6}h0`).join('')}" stroke="${mix(HEAT, share)}" stroke-width="2.4"/></g>`;
   });
-  return [o + text(28, y + h - 9, `${list.length} processes, ${list.length - archived} running, ${archived} archived (z). Cpu% is the share of all ${fmt(d.commits)} commits. ${fmt(d.stars)} stars.`, `font-size="11.5" fill="${DIM}"`), h];
+  return [o + text(28, y + h - 9, `${list.length} processes, ${list.length - archived} running, ${archived} archived (z). % is the share of all ${fmt(d.commits)} commits. ${fmt(d.stars)} stars.`, `font-size="11.5" fill="${DIM}"`), h];
 }
+
+/**
+ * Everything that moves. Without it, as for visitors who asked for less motion, the picture is complete and sorted by commits.
+ * The logo and the meters move in shared ticks (0.25 s and 0.1 s): every tick redraws the whole picture, and smooth motion takes more than twice the processor time.
+ */
+const motion = (rows) => `.bar,.note text+text{opacity:0}@media(prefers-reduced-motion:no-preference){
+.logo text{animation:heat 8s steps(8) calc(var(--i)*-.5s) infinite}@keyframes heat{0%,to{fill:${HEAT[0]}}25%,75%{fill:${HEAT[1]}}50%{fill:${HEAT[2]}}}
+.lit{animation:run 3s steps(1) calc(var(--i)*.1s) infinite}@keyframes run{0%{opacity:.25}3.4%{opacity:.6}6.7%,to{opacity:1}}
+.bar{opacity:1;animation:walk 30s steps(${rows}) infinite}@keyframes walk{to{transform:translateY(${rows * 17}px)}}
+.row{animation:sort 30s cubic-bezier(.65,0,.35,1) infinite}@keyframes sort{0%,30%,to{transform:none}34%,63%{transform:translateY(var(--prs))}67%,96%{transform:translateY(var(--name))}}
+.note text{animation:commits 30s steps(1) infinite}.note text:nth-child(2){animation-name:prs}.note text:nth-child(3){animation-name:name}
+@keyframes commits{0%,98%{opacity:1}32%{opacity:0}}@keyframes prs{0%,65%{opacity:0}32%{opacity:1}}@keyframes name{0%,98%{opacity:0}65%{opacity:1}}}`;
 
 export function monitor(d) {
   const [top, topHeight] = details(d, 754), [list, listHeight] = processes(d, 756 + topHeight), H = 770 + topHeight + listHeight;
-  const css = `${face('JetBrains Mono', 'jetbrains-mono.woff2', '400 700')}${face('Doto', 'doto.woff2', '400 800')}text{font-family:'JetBrains Mono',monospace;white-space:pre}.logo text{font:800 164px 'Doto',monospace}.dots{stroke-linecap:round;fill:none}`;
+  const css = `${face('JetBrains Mono', 'jetbrains-mono.woff2', '400 700')}${face('Doto', 'doto.woff2', '400 800')}text{font-family:'JetBrains Mono',monospace;white-space:pre}.logo text{font:800 164px 'Doto',monospace}.dots{stroke-linecap:round;fill:none}${motion(d.projects.length)}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="System monitor for ${LOGIN}"><style>${css}</style><rect width="${W}" height="${H}" rx="10" fill="${BG}"/><g fill="${FG}">${header(d)}${cpu(d, 194)}${mem(d, 520)}${net(d, 520)}${top}${list}</g></svg>\n`;
 }
 

@@ -42,6 +42,14 @@ test('long words and names stay inside their columns', () => {
   assert.match(readme(d), /<\/a> {2}See/);
 });
 
+test('sorting moves every row to its place by pull requests and by name', () => {
+  const d = data([repo('b', { pullRequests: { totalCount: 1 } }), repo('c', { pullRequests: { totalCount: 9 } }), repo('a', { pullRequests: { totalCount: 5 } })]);
+  const rows = [...monitor(d).matchAll(/class="row" style="--prs:(-?\d+)px;--name:(-?\d+)px">.*?font-weight="700">(\w+)</g)];
+  const order = (k) => rows.map((m, i) => [i + m[k] / 17, m[3]]).sort((x, y) => x[0] - y[0]).map(([, name]) => name).join('');
+  assert.equal(order(1), 'cab');
+  assert.equal(order(2), 'abc');
+});
+
 test('output is complete and escaped, also without activity, language or description', () => {
   const bare = repo('bare', { description: null, primaryLanguage: null, languages: { edges: [] }, isArchived: true });
   for (const d of [data([repo('known'), bare]), data([bare], Array(370).fill(0))]) {
