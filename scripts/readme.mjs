@@ -249,9 +249,9 @@ const motion = (rows) => `.bar,.note text+text{opacity:0}@media(prefers-reduced-
 .logo text{animation:heat 8s steps(8) calc(var(--i)*-.5s) infinite}@keyframes heat{0%,to{fill:${HEAT[0]}}25%,75%{fill:${HEAT[1]}}50%{fill:${HEAT[2]}}}
 .lit{animation:run 3s steps(1) calc(var(--i)*.1s) infinite}@keyframes run{0%{opacity:.25}3.4%{opacity:.6}6.7%,to{opacity:1}}
 .bar{opacity:1;animation:walk 30s steps(${rows}) infinite}@keyframes walk{to{transform:translateY(${rows * 17}px)}}
-.row{animation:sort 30s cubic-bezier(.65,0,.35,1) infinite}@keyframes sort{0%,30%,to{transform:none}34%,63%{transform:translateY(var(--prs))}67%,96%{transform:translateY(var(--name))}}
-.note text{animation:commits 30s steps(1) infinite}.note text:nth-child(2){animation-name:prs}.note text:nth-child(3){animation-name:name}
-@keyframes commits{0%,98%{opacity:1}32%{opacity:0}}@keyframes prs{0%,65%{opacity:0}32%{opacity:1}}@keyframes name{0%,98%{opacity:0}65%{opacity:1}}}`;
+.row{animation:sort 60s cubic-bezier(.65,0,.35,1) infinite}@keyframes sort{0%,31.5%,to{transform:none}33.5%,64.5%{transform:translateY(var(--prs))}66.5%,98%{transform:translateY(var(--name))}}
+.note text{animation:commits 60s steps(1) infinite}.note text:nth-child(2){animation-name:prs}.note text:nth-child(3){animation-name:name}
+@keyframes commits{0%,99%{opacity:1}32.5%{opacity:0}}@keyframes prs{0%,65.5%{opacity:0}32.5%{opacity:1}}@keyframes name{0%,99%{opacity:0}65.5%{opacity:1}}}`;
 
 /** A self-contained SVG with 8 px of space below, which separates it from the next one in the README. */
 const picture = (w, h, label, content, css = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + 8}" width="${w}" height="${h + 8}" role="img" aria-label="${esc(label)}"><style>${face('JetBrains Mono', 'jetbrains-mono.woff2', '400 700')}text{font-family:'JetBrains Mono',monospace;white-space:pre}.dots{stroke-linecap:round;fill:none}${css}</style><g fill="${FG}">${content}</g></svg>\n`;
