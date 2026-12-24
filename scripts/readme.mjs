@@ -224,39 +224,28 @@ function cards(d) {
 }
 
 function processes(d, y) {
-  const sorted = (order) => [...d.projects].sort((a, b) => a.archived - b.archived || order(a, b)); // archived projects stay at the bottom
-  const list = sorted((a, b) => b.commits - a.commits), most = Math.max(1, ...list.map((p) => p.commits)), h = 72 + list.length * 17, archived = list.filter((p) => p.archived).length;
-  const slots = (order) => new Map(sorted(order).map((p, i) => [p, i]));
-  const byPRs = slots((a, b) => b.merged - a.merged), byName = slots((a, b) => a.name.localeCompare(b.name));
-  let o = box(14, y, 818, h, '#a26a62', '4', 'projects', 'sorted by commits').replace(/<text[^>]*>sorted by commits<\/text>/, (note) => `<g class="note">${note}${note.replace('commits', 'PRs')}${note.replace('commits', 'name')}</g>`);
+  const list = [...d.projects].sort((a, b) => a.archived - b.archived || b.commits - a.commits), most = Math.max(1, ...list.map((p) => p.commits)), h = 72 + list.length * 17, archived = list.filter((p) => p.archived).length;
+  let o = box(14, y, 818, h, '#a26a62', '4', 'projects', 'sorted by commits');
   for (const [x, s, attrs = ''] of [[44, 'Pid', END], [52, 'Program'], [246, 'Command'], [542, 'Language'], [662, 'PRs', END], [720, 'Commits', END], [778, '%', END], [820, 'Age', END]]) o += text(x, y + 24, s, `font-size="12" ${BOLD} ${attrs}`);
   o += `<rect class="bar" x="20" y="${y + 30.5}" width="806" height="17" fill="#34507d"/>`;
   list.forEach((p, i) => {
     const q = y + 43 + i * 17, share = p.commits / most;
     const a = `font-size="12" fill="${mix(['#e6e9dc', '#a9ae9f'], i / list.length)}"`;
-    o += `<g class="row" style="--prs:${(byPRs.get(p) - i) * 17}px;--name:${(byName.get(p) - i) * 17}px">`;
     o += text(44, q, i + 1, `${a} ${END}`) + text(52, q, cut(p.name, 26), `${a} ${BOLD}`) + text(246, q, p.short, a) + text(542, q, cut(p.lang, 11) + (p.archived ? ' z' : ''), a)
       + text(662, q, fmt(p.merged), `${a} ${END}`) + text(720, q, fmt(p.commits), `${a} ${END}`) + text(778, q, ((100 * p.commits) / d.commits).toFixed(1), `${a} ${END}`) + text(820, q, `${age(d, p)}d`, `${a} ${END}`)
-      + `<path class="dots" d="${Array.from({ length: Math.max(1, Math.round(5 * share)) }, (_, k) => `M${728 + k * 4} ${q - 2}h0M${728 + k * 4} ${q - 6}h0`).join('')}" stroke="${mix(HEAT, share)}" stroke-width="2.4"/></g>`;
+      + `<path class="dots" d="${Array.from({ length: Math.max(1, Math.round(5 * share)) }, (_, k) => `M${728 + k * 4} ${q - 2}h0M${728 + k * 4} ${q - 6}h0`).join('')}" stroke="${mix(HEAT, share)}" stroke-width="2.4"/>`;
   });
   return [o + text(28, y + h - 9, `${list.length} processes, ${list.length - archived} running, ${archived} archived (z). % is the share of all ${fmt(d.commits)} commits, age is in days. ${fmt(d.stars)} stars.`, `font-size="11.5" fill="${DIM}"`), h];
 }
 
 /**
- * Everything that moves. Without it, as for visitors who asked for less motion, the picture is complete and sorted by commits.
+ * Everything that moves. Without it, as for visitors who asked for less motion, the picture is complete.
  * The logo and the meters move in shared ticks (0.25 s and 0.1 s): every tick redraws the picture, and smooth motion takes more than twice the processor time.
  */
-const motion = (rows) => {
-  // The list is sorted again only when the selection has passed the last row: walk through all rows, hide, sort, start again.
-  const walk = 30, move = 1.2, pct = (seconds, of) => `${+((100 * seconds) / of).toFixed(3)}%`, sort = (seconds) => pct(seconds, 3 * walk);
-  return `.bar,.note text+text{opacity:0}@media(prefers-reduced-motion:no-preference){
+const motion = (rows) => `.bar{opacity:0}@media(prefers-reduced-motion:no-preference){
 .logo text{animation:heat 8s steps(8) calc(var(--i)*-.5s) infinite}@keyframes heat{0%,to{fill:${HEAT[0]}}25%,75%{fill:${HEAT[1]}}50%{fill:${HEAT[2]}}}
 .lit{animation:run 3s steps(1) calc(var(--i)*.1s) infinite}@keyframes run{0%{opacity:.25}3.4%{opacity:.6}6.7%,to{opacity:1}}
-.bar{animation:walk ${walk}s steps(${rows}) infinite,show ${walk}s steps(1) infinite}@keyframes walk{${pct(walk - move, walk)},to{transform:translateY(${rows * 17}px)}}@keyframes show{0%{opacity:1}${pct(walk - move, walk)},to{opacity:0}}
-.row{animation:sort ${3 * walk}s cubic-bezier(.65,0,.35,1) infinite}@keyframes sort{0%,${sort(walk - move)},to{transform:none}${sort(walk)},${sort(2 * walk - move)}{transform:translateY(var(--prs))}${sort(2 * walk)},${sort(3 * walk - move)}{transform:translateY(var(--name))}}
-.note text{animation:commits ${3 * walk}s steps(1) infinite}.note text:nth-child(2){animation-name:prs}.note text:nth-child(3){animation-name:name}
-@keyframes commits{0%,${sort(3 * walk - move / 2)}{opacity:1}${sort(walk - move / 2)}{opacity:0}}@keyframes prs{0%,${sort(2 * walk - move / 2)}{opacity:0}${sort(walk - move / 2)}{opacity:1}}@keyframes name{0%,${sort(3 * walk - move / 2)}{opacity:0}${sort(2 * walk - move / 2)}{opacity:1}}}`;
-};
+.bar{opacity:1;animation:walk 30s steps(${rows}) infinite}@keyframes walk{to{transform:translateY(${rows * 17}px)}}}`;
 
 /** A self-contained SVG with 8 px of space below, which separates it from the next one in the README. */
 const picture = (w, h, label, content, css = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + 8}" width="${w}" height="${h + 8}" role="img" aria-label="${esc(label)}"><style>${face('JetBrains Mono', 'jetbrains-mono.woff2', '400 700')}text{font-family:'JetBrains Mono',monospace;white-space:pre}.dots{stroke-linecap:round;fill:none}${css}</style><g fill="${FG}">${content}</g></svg>\n`;
