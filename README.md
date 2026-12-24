@@ -1,5 +1,5 @@
 <!-- Generated daily by scripts/readme.mjs. Edit that file or scripts/projects.json, not this one. -->
-<p><img src="assets/monitor.svg" width="100%" alt="arumes31 as a terminal system monitor on 23 Dec 2026. 20,536 contributions in the last year, current streak 85 days, longest 135 days. 50 projects with 14,271 commits and 164 stars, 2,931 of 5,748 pull requests merged. Main languages: Go 38.9%, JavaScript 25.7%, Rust 21.4%."></p>
+<p><img src="assets/monitor.svg" width="100%" alt="arumes31 as a terminal system monitor on 23 Dec 2026. 20,536 contributions in the last year, current streak 85 days, longest 135 days. 50 projects with 14,271 commits and 164 stars, 2,932 of 5,749 pull requests merged. Main languages: Go 38.9%, JavaScript 25.7%, Rust 21.4%."></p>
 <p>Hi, I'm Daniel, a systems engineer in Austria. I build self-hosted software, and every process above is a repository you can open and read. Pick one from the tree:</p>
 <pre>~ $ pstree <a href="https://github.com/arumes31">arumes31</a>
 arumes31
