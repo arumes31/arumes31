@@ -44,12 +44,14 @@ test('long words and names stay inside their columns', () => {
   assert.match(readme(d), /<\/a> {2}See/);
 });
 
-test('sorting moves every row to its place by pull requests and by name', () => {
-  const d = data([repo('b', { pullRequests: { totalCount: 1 } }), repo('c', { pullRequests: { totalCount: 9 } }), repo('a', { pullRequests: { totalCount: 5 } })]);
+test('sorting moves every row to its place by pull requests and by name, with archived projects always last', () => {
+  const d = data([repo('b', { pullRequests: { totalCount: 1 } }), repo('c', { pullRequests: { totalCount: 9 } }), repo('a', { pullRequests: { totalCount: 5 } }),
+    repo('A', { isArchived: true, stargazerCount: 99, pullRequests: { totalCount: 99 }, defaultBranchRef: { target: { history: { totalCount: 99 } } } })]);
   const rows = [...monitor(d).matchAll(/class="row" style="--prs:(-?\d+)px;--name:(-?\d+)px">.*?font-weight="700">(\w+)</g)];
   const order = (k) => rows.map((m, i) => [i + m[k] / 17, m[3]]).sort((x, y) => x[0] - y[0]).map(([, name]) => name).join('');
-  assert.equal(order(1), 'cab');
-  assert.equal(order(2), 'abc');
+  assert.equal(rows.at(-1)[3], 'A');
+  assert.equal(order(1), 'cabA');
+  assert.equal(order(2), 'abcA');
 });
 
 test('age is in days, and never negative for a repository created today', () => {
